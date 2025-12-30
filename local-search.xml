@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  
+  
+  
+  <entry>
+    <title>校园二手交易平台 - 基于 SSM 的分布式电商系统</title>
+    <link href="/2024/02/15/%E6%A0%A1%E5%9B%AD%E4%BA%8C%E6%89%8B%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/"/>
+    <url>/2024/02/15/%E6%A0%A1%E5%9B%AD%E4%BA%8C%E6%89%8B%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/</url>
+    
+    <content type="html"><![CDATA[<p>针对校园内二手物品流转需求，独立设计并开发的一款B&#x2F;S架构电商平台。<br>涵盖商品发布、订单交易、钱包支付、即时通讯等核心业务模块。</p><h2 id="🛠️-技术架构-Tech-Stack"><a href="#🛠️-技术架构-Tech-Stack" class="headerlink" title="🛠️ 技术架构 (Tech Stack)"></a>🛠️ 技术架构 (Tech Stack)</h2><ul><li>[cite_start]<strong>后端框架：</strong> Spring + Spring MVC + Mybatis (SSM) [cite: 92]</li><li>[cite_start]<strong>数据库：</strong> MySQL 5.7 + Druid 连接池 (数据库设计与优化) [cite: 70]</li><li>[cite_start]<strong>前端技术：</strong> Vue.js + JavaScript + Ajax + JSP [cite: 27, 87]</li><li>[cite_start]<strong>开发工具：</strong> IntelliJ IDEA + Navicat + Maven [cite: 80, 83]</li></ul><h2 id="💻-核心功能模块"><a href="#💻-核心功能模块" class="headerlink" title="💻 核心功能模块"></a>💻 核心功能模块</h2><p>[cite_start]系统分为 <strong>学生端</strong> 和 <strong>管理员端</strong> 双重角色权限设计 [cite: 166]。</p><h3 id="1-学生交易端"><a href="#1-学生交易端" class="headerlink" title="1. 学生交易端"></a>1. 学生交易端</h3><ul><li>[cite_start]<strong>商品检索与发布：</strong> 支持多维度（分类、价格、关键词）搜索；支持上传图集发布闲置物品 [cite: 217, 219]。</li><li>[cite_start]<strong>在线交易闭环：</strong> 实现了 <code>加入购物车</code> -&gt; <code>确认订单</code> -&gt; <code>钱包支付</code> 的完整电商流程 [cite: 225]。</li><li>[cite_start]<strong>个人钱包系统：</strong> 独立开发的资金管理模块，支持<strong>充值、提现</strong>及余额查询，确保交易资金流转闭环 [cite: 227]。</li><li>[cite_start]<strong>社交互动：</strong> 关注商品、收藏夹功能以及买卖双方留言互动 [cite: 221]。</li></ul><h3 id="2-后台管理端"><a href="#2-后台管理端" class="headerlink" title="2. 后台管理端"></a>2. 后台管理端</h3><ul><li>[cite_start]<strong>用户与商品风控：</strong> 对违规用户进行封号处理，对违规上架商品进行强制下架 [cite: 208, 210]。</li><li>[cite_start]<strong>资金审核：</strong> 管理员需对用户的“提现”申请进行人工审核，保障资金安全 [cite: 214]。</li><li>[cite_start]<strong>数据可视化：</strong> 实时监控平台订单状态（待发货、已完成等）及用户活跃度 [cite: 212]。</li></ul><hr><h2 id="💾-数据库设计-Database-Design"><a href="#💾-数据库设计-Database-Design" class="headerlink" title="💾 数据库设计 (Database Design)"></a>💾 数据库设计 (Database Design)</h2><p>[cite_start]独立完成了 <strong>8张核心数据表</strong> 的 E-R 图设计与构建 [cite: 168]，实现了高度的数据完整性：</p><table><thead><tr><th align="left">表名</th><th align="left">描述</th><th align="left">关键字段</th></tr></thead><tbody><tr><td align="left"><strong>User</strong></td><td align="left">用户表</td><td align="left">[cite_start]<code>goods_num</code> (发布数量), <code>power</code> (信用分) [cite: 172]</td></tr><tr><td align="left"><strong>Goods</strong></td><td align="left">商品表</td><td align="left">[cite_start]<code>price</code> (现价), <code>real_price</code> (原价), <code>status</code> (在售&#x2F;下架) [cite: 192]</td></tr><tr><td align="left"><strong>Order</strong></td><td align="left">订单表</td><td align="left">[cite_start]<code>order_num</code> (唯一订单号), <code>order_state</code> (状态机流转) [cite: 200]</td></tr><tr><td align="left"><strong>Wallet</strong></td><td align="left">钱包表</td><td align="left">[cite_start]<code>balance</code> (余额), <code>withdrawals</code> (提现金额) [cite: 196]</td></tr></tbody></table><hr><h2 id="🚀-技术难点与解决-Challenges"><a href="#🚀-技术难点与解决-Challenges" class="headerlink" title="🚀 技术难点与解决 (Challenges)"></a>🚀 技术难点与解决 (Challenges)</h2><h3 id="1-前后端数据交互格式统一"><a href="#1-前后端数据交互格式统一" class="headerlink" title="1. 前后端数据交互格式统一"></a>1. 前后端数据交互格式统一</h3><p>[cite_start]<strong>问题描述：</strong> 在开发初期，前端使用 Ajax 发送请求时，后台 Controller 无法正确解析数据，导致频繁报错 [cite: 267]。<br><strong>解决方案：</strong> - 深入分析 HTTP 协议，发现是 Content-Type 不匹配。</p><ul><li>统一前后端交互标准为 JSON 格式。</li><li>在后端引入 Jackson 依赖，并配置 <code>@ResponseBody</code> 注解，成功解决了复杂对象的数据传输问题。</li></ul><h3 id="2-高并发下的性能稳定性"><a href="#2-高并发下的性能稳定性" class="headerlink" title="2. 高并发下的性能稳定性"></a>2. 高并发下的性能稳定性</h3><p>[cite_start]<strong>问题描述：</strong> 在进行性能测试时，模拟并发节点达到 45 个时，网络延迟出现波动（延迟约10秒） [cite: 257]。<br><strong>解决方案：</strong> - 引入 <strong>Druid 数据库连接池</strong> 优化数据库连接资源的分配与回收。</p><ul><li>对高频查询字段（如商品分类、状态）添加数据库索引，显著提升了查询响应速度。</li></ul><hr><h2 id="📸-项目截图"><a href="#📸-项目截图" class="headerlink" title="📸 项目截图"></a>📸 项目截图</h2><blockquote><p>(此处展示了系统的登录、商品列表及后台管理界面)</p></blockquote><div style="display: flex; flex-wrap: wrap; gap: 10px;">  <img src="/img/project2_login.png" alt="登录界面" style="width: 48%;">  <img src="/img/project2_home.png" alt="商品主页" style="width: 48%;"></div>]]></content>
+    
+    
+    <categories>
+      
+      <category>项目经历</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Java</tag>
+      
+      <tag>SSM</tag>
+      
+      <tag>MySQL</tag>
+      
+      <tag>Vue.js</tag>
+      
+      <tag>B/S架构</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>灵动家具 - 基于微信小程序的智能家居系统</title>
+    <link href="/2024/01/01/%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E5%B0%8F%E7%A8%8B%E5%BA%8F/"/>
+    <url>/2024/01/01/%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E5%B0%8F%E7%A8%8B%E5%BA%8F/</url>
+    
+    <content type="html"><![CDATA[<p>这是我在大二期间开发的全栈项目。<br>集成环境监测、设备控制、安全监控及AI问答功能<br>(注意：上面这行 非常重要，它上面的文字会显示在首页卡片上，下面的文字需要点进去才能看到)</p><h2 id="技术难点"><a href="#技术难点" class="headerlink" title="技术难点"></a>技术难点</h2><p>1.控制层以STM32L475开发板为核心，通过ESP32模块实现与阿里云物联网平台的WiFi通信；交互层集成ASR-PRO语音识别模块和PyQt5开发的人脸识别界面，支持语音控制、手机APP远程操作及人脸识别门禁功能。<br>2.监测与智能调控：基于阿里云物联网平台构建数据中台，实现温湿度、火焰检测数据的实时可视化，并触发设备自动调节功能（如空调温控、雨窗开关）。用户也可以自己根据喜好通过手机或者遥控来控制家居设备。</p>]]></content>
+    
+    
+    <categories>
+      
+      <category>项目经历</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>微信小程序</tag>
+      
+      <tag>IoT</tag>
+      
+      <tag>Java</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  
+</search>
